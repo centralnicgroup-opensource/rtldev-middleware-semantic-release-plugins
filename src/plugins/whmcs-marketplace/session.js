@@ -79,6 +79,19 @@ export function launchArgs(config) {
 }
 
 /**
+ * Whether navigating from `currentUrl` to `targetUrl` would only change the
+ * fragment of the document already open. The browser does not load anything
+ * for such a navigation, so scripts that act on the fragment at page load
+ * never run.
+ */
+export function isSameDocument(currentUrl, targetUrl) {
+  const [currentBase] = String(currentUrl).split("#");
+  const [targetBase, ...fragment] = String(targetUrl).split("#");
+
+  return fragment.length > 0 && currentBase === targetBase;
+}
+
+/**
  * One authenticated WHMCS Marketplace browser session. Every marketplace
  * operation runs inside one of these, so login, timeouts and teardown live
  * here rather than in each operation.
@@ -169,7 +182,20 @@ export default class MarketplaceSession {
 
   async goto(url, options) {
     this.debug("navigating to %s", url);
+    if (isSameDocument(this.page.url(), url)) {
+      // Only the hash would change, so the browser would load nothing and the
+      // Marketplace's tab script (which reads the hash on page load) would
+      // never run. Leaving the document first forces a real GET; a reload
+      // could instead resend the form POST that produced the current page.
+      this.debug(
+        "leaving the page first: %s is a hash-only navigation from it",
+        url,
+      );
+      await this.page.goto("about:blank");
+    }
+
     await this.page.goto(url, options || this.gotoOptions);
+
     this.debug("navigation to %s complete", url);
   }
 

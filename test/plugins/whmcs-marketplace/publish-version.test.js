@@ -115,6 +115,10 @@ describe("whmcs-marketplace publish-version", () => {
       const result = await submitVersion(session, RELEASE);
 
       assert.equal(result.name, "WHMCS Marketplace Product Version");
+      assert.match(
+        session.failureReason,
+        /setting the compatible versions failed: compatibility table never appeared/,
+      );
     });
 
     test("returns false when the listing answers with an error", async () => {

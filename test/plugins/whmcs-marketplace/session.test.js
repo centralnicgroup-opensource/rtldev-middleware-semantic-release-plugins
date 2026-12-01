@@ -2,12 +2,42 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
   assertCookieExtension,
+  isSameDocument,
   launchArgs,
 } from "../../../src/plugins/whmcs-marketplace/session.js";
 import { BUNDLED_COOKIE_EXTENSION } from "../../../src/plugins/whmcs-marketplace/resolve-config.js";
 import { createConfig } from "./fake-page.js";
 
 describe("whmcs-marketplace session", () => {
+  describe("isSameDocument", () => {
+    const edit = "https://marketplace.whmcs.test/product/1/edit";
+
+    test("is true when only a fragment is added", () => {
+      assert.equal(isSameDocument(edit, `${edit}#compatibility`), true);
+    });
+
+    test("is true when the fragment differs from an existing one", () => {
+      assert.equal(isSameDocument(`${edit}#a`, `${edit}#b`), true);
+    });
+
+    test("is false for a different path", () => {
+      assert.equal(isSameDocument(`${edit}/x`, `${edit}#compatibility`), false);
+    });
+
+    test("is false when the target has no fragment", () => {
+      assert.equal(isSameDocument(`${edit}#a`, edit), false);
+      assert.equal(isSameDocument(edit, edit), false);
+    });
+
+    test("is false when the query string differs", () => {
+      assert.equal(isSameDocument(edit, `${edit}?tab=1#compatibility`), false);
+      assert.equal(
+        isSameDocument(`${edit}?tab=1`, `${edit}?tab=1#compatibility`),
+        true,
+      );
+    });
+  });
+
   describe("launchArgs", () => {
     test("runs Chrome sandbox-free, as CI containers require", () => {
       const args = launchArgs(createConfig());
