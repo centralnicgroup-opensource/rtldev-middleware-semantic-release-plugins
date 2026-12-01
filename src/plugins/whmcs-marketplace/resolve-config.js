@@ -42,7 +42,7 @@ export default (pluginConfig = {}, context) => {
     login: env.WHMCSMP_LOGIN || pluginConfig.login || false,
     password: env.WHMCSMP_PASSWORD || pluginConfig.password || false,
     productId: env.WHMCSMP_PRODUCTID || pluginConfig.productId || false,
-    minVersion: env.WHMCSMP_MINVERSION || pluginConfig.minVersion || "7.10",
+    minVersion: env.WHMCSMP_MINVERSION || pluginConfig.minVersion || "8.13",
     githubToken: env.GH_TOKEN || env.GITHUB_TOKEN || false,
     githubRepo:
       env.GH_REPO || env.GITHUB_REPO || pluginConfig.githubRepo || false,

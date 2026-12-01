@@ -459,7 +459,7 @@ Everything can also be configured through the environment, which takes precedenc
 | `WHMCSMP_LOGIN`             | yes      | Marketplace account with access to the product                        |
 | `WHMCSMP_PASSWORD`          | yes      | Marketplace account password                                          |
 | `WHMCSMP_PRODUCTID`         | yes      | Product id, as found in the URL of the product page                   |
-| `WHMCSMP_MINVERSION`        | no       | Lowest compatible WHMCS version (default `7.10`)                      |
+| `WHMCSMP_MINVERSION`        | no       | Lowest compatible WHMCS version (default `8.13`)                      |
 | `WHMCSMP_URL`               | no       | Marketplace base URL (default `https://marketplace.whmcs.com`)        |
 | `PUPPETEER_EXECUTABLE_PATH` | no       | Browser to drive, instead of letting the plugin find one              |
 | `PUPPETEER_CACHE_DIR`       | no       | Where to look for an installed browser                                |
