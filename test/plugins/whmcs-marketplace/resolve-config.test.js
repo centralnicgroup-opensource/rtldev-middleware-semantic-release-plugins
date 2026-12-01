@@ -23,7 +23,7 @@ describe("whmcs-marketplace resolve-config", () => {
     assert.equal(config.login, "release@example.test");
     assert.equal(config.password, "secret");
     assert.equal(config.productId, "4887");
-    assert.equal(config.minVersion, "7.10");
+    assert.equal(config.minVersion, "8.13");
     assert.equal(config.githubToken, false);
     assert.equal(config.githubRepo, false);
     assert.equal(config.headless, true);
