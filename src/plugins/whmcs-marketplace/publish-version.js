@@ -65,13 +65,15 @@ export async function submitVersion(session, { version, notes }) {
   debug("publishing a new product version succeeded");
 
   // Reuses this session rather than logging in a second time. A failure here
-  // is logged and swallowed: the version itself is already published, and the
+  // is reported and swallowed: the version itself is already published, and the
   // compatibility list is corrected by re-running `updateCompatibility`.
   if (config.setCompatibleVersions) {
     try {
       await applyCompatibleVersions(session);
     } catch (error) {
-      debug("setting the compatible versions failed: %s", error.message);
+      session.report(
+        `setting the compatible versions failed: ${error.message}`,
+      );
     }
   }
 

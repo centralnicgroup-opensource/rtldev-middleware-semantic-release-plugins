@@ -124,6 +124,10 @@ describe(
           );
           assert.equal(published.name, "WHMCS Marketplace Product Version");
           t.diagnostic(`published ${TEST_VERSION} to ${published.url}`);
+          assert.ok(
+            !session.failureReason,
+            `the compatible versions were not set after publishing: ${session.failureReason}`,
+          );
 
           const versions = await publishedVersions(session);
           assert.ok(

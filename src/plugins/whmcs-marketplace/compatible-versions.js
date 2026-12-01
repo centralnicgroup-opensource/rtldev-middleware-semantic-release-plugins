@@ -49,7 +49,11 @@ export async function applyCompatibleVersions(session) {
   debug("product page loaded at %s", url);
 
   await page.waitForSelector(CHECKBOX_SELECTOR, session.selectorOptions);
-  await page.waitForSelector(SUBMIT_SELECTOR, session.selectorOptions);
+  // Visible, not just present: the form is in the DOM while its tab is hidden.
+  await page.waitForSelector(SUBMIT_SELECTOR, {
+    ...session.selectorOptions,
+    visible: true,
+  });
   debug("compatibility version table found");
   debug("minimum required WHMCS version: %s", config.minVersion);
 
