@@ -97,7 +97,7 @@
     "@semantic-release/npm": "^13.2.0",
     "@semantic-release/release-notes-generator": "^14.1.1",
     "prettier": "^3.10.2",
-    "puppeteer": "^25.19.0",
+    "puppeteer": "^26.0.0",
     "semantic-release": "^26.0.2"
   }
 }
